@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{paperkit}
+\usepackage{etoolbox}
+\AtBeginEnvironment{proof}{\setcounter{equation}{0}}
+
+
+\title{Sparse Identification of the 3D Compressible Mass Continuity Equation in Magnetohydrodynamic Turbulence}
+\author{Smaran Timsina}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+In contrast to complex black-box deep-learning models, sparse regression identifies
+interpretable PDEs governing dynamical systems using modest computing power once spatiotemporal data are available. Using the simulated magnetohydrodynamic dataset
+(\texttt{MHD\_64}), we implement SINDy from first principles in NumPy and \texttt{h5py}, combining discrete differentiation and physical-weight thresholding, to recover the 3D compressille mass continuity equation.
+
+\subsection{Mass Continuity}\label{sub:continuity}
+Before moving along with the paper let's establish and prove the continuity equation.
+\begin{definition}\label{def:continuity}
+  Let $\rho(\bm{x}, t)$ denote the scalar density of a conserved quantity and $\bm{v}(\bm{x}, t)$ denote its velocity field. From these, we can denote its flux is a resultant field $\bm{j} = \rho\bm{v}$. The continuity equation asserts that, locally, mass is conserved at every point in a fluid. That is, the rate of change of the density at some fixed location is equivalent in magnitude to how much mass is flowing in our out at that location over time.
+  \begin{equation*}\label{eq:continuity}
+\pdt{\rho} + \divg(\rho\bm{v}) = 0.
+\end{equation*}
+\end{definition}
+\begin{proof}
+  Let's start by writing a time dependent function for our mass at some location. We can say that
+  \begin{equation}\label{eq:mass_function}
+    M(t) = \iiint_{V}\rho(\bm{x}, t)\,dV
+  \end{equation}
+
+  By conservation of mass, the rate at which the mass within some three dimensional space (with volume V) changes is equal but opposite in sign to the outward mass flux through each infintesimal surface dS along an outward unit vector $\bm{\hat{n}}$, integrated over the entire boundary $\partial V$. From the conservation principle, we have
+  \begin{equation}\label{eq:mass_conservation}
+  \frac{d}{dt}\iiint_{V}\rho\,dV = -\iint_{\partial V}\rho(\bm{v}\cdot\bm{\hat{n}})\,dS  \end{equation}
+
+We can now bring the time derivative inside as well as substitute the surface integral with volume integral of the divergence throughout V via Gauss's Divergence Theorem.
+
+\begin{equation}\label{eq:divergence}
+  \iiint_{V}\pdt{\rho}\,dV = -\iiint_{V}\nabla\cdot(\rho\bm{v})\,dV
+\end{equation}
+
+Moving the right-hand side to the left and combining the integrals, we obtain
+
+\begin{equation}\label{eq:combined_integral}
+  \iiint_{V}\left(\pdt{\rho} + \nabla\cdot(\rho\bm{v})\right)\,dV = 0
+\end{equation}
+
+For the integral to evaluate to zero for every continuous sub-volumes, the integrand must equal zero. Thus we obtain the final 3D mass continuity equation
+
+\begin{equation}\label{eq:final}
+  \boxed{\pdt{\rho} + \nabla\cdot(\rho\bm{v}) = 0}
+\end{equation}
+
+\end{proof}
+\subsection{Discrete Differentiation}\label{sub:discrete_differentiaton}
+\begin{definition}\label{def:discrete_differentiation} Let $X = \{x_0, x_1, ..., x_n\}$ be a uniformly spaced discrete grid with step sizes $\Delta x = x_{i+1} - x_i > 0$. For any index $1 \leq i \leq n-1$, the first and second order derivatives can be defined as\\
+  \begin{equation*}\label{def:derivative_defs}
+  f'(x_i) = \frac{f(x_{i+1}) - f(x_{i-1})}{2\Delta x}
+  \quad \text{and} \quad
+  f''(x_i) = \frac{f(x_{i+1}) - 2f(x_i) + f(x_{i-1})}{\Delta x^2}.
+\end{equation*}
+\end{definition}
+\begin{proof}
+  Consider the Taylor Series expansion when going both forwards and backwards between points in our discrete grid. Note in both cases $a = x_i$.\\
+
+  Going forwards we have $x = x_i + \Delta x$ and thus $x-a = \Delta x$, so our expansion is the following
+  \begin{equation}\label{taylor_forwards}
+    f(x_i + \Delta x) = f(x_i) + \Delta x f'(x_i) + \frac{\Delta x^2}{2!}f''(x_i) + \frac{\Delta x^3}{3!} f'''(x_i) + ... + \frac{\Delta x^n}{n!}f^{(n)}(x_i)  \end{equation}\\
+  Going backwards we have $x = x_i - \Delta x$ and thus $x-a = -\Delta x$. Negating our discrete step $\Delta x$ renders a similar expansion but with odd powers having opposite polarity. Therefore, we get the following expansion
+  \begin{equation}\label{taylor_backwards}
+    f(x_i - \Delta x) = f(x_i) - \Delta x f'(x_i) + \frac{\Delta x^2}{2!}f''(x_i) - \frac{\Delta x^3}{3!} f'''(x_i) + ... + (-1)^{n} \frac{\Delta x^n}{n!}f^{(n)}(x_i)  \end{equation}
+\end{proof}
+\section{Methods}\label{sec:methods}
+
+
+\section{Results}\label{sec:results}
+
+
+\section{Discussion}\label{sec:discussion}
+
+
+\section{Conclusion}\label{sec:conclusion}
+
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
