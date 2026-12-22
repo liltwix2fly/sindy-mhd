@@ -9,7 +9,7 @@ def d2_periodic(f:np.ndarray, h:float, axis:int) -> np.ndarray:
     return (np.roll(f, -1, axis=axis) - 2.0*f + np.roll(f, 1, axis=axis)) / (h**2)
 
 def build_continuity_library(rho:np.ndarray, vel:np.ndarray, dx:float, dy:float, dz:float, dt:float = 0.01, n_sample:int | None = 100_000, seed: int = 42) -> tuple[np.ndarray, np.ndarray, list[str]]:
-    drho_dt = (rho[2:] - rho[:2]) / (2.0*dt)
+    drho_dt = (rho[2:] - rho[:-2]) / (2.0*dt)
     rho_c = rho[1:-1]
     vx = vel[1:-1,...,0]
     vy = vel[1:-1,...,1]
@@ -23,7 +23,7 @@ def build_continuity_library(rho:np.ndarray, vel:np.ndarray, dx:float, dy:float,
     vy_y = d1_periodic(vy, dy, axis=2)
     vz_z = d1_periodic(vz, dz, axis=3)
 
-    lap_rho = d2_periodic(rho_c, dx, axis=1) + d2_periodic(rho_c, dy, axis=2), d2_periodic(rho_c, dz, axis=3)
+    lap_rho = d2_periodic(rho_c, dx, axis=1) + d2_periodic(rho_c, dy, axis=2) + d2_periodic(rho_c, dz, axis=3)
 
     total_pts = drho_dt.size
 
@@ -43,7 +43,7 @@ def build_continuity_library(rho:np.ndarray, vel:np.ndarray, dx:float, dy:float,
         ("rho*vx_x", _col(rho_c*vx_x)),
         ("rho*vy_y", _col(rho_c*vy_y)),
         ("rho*vz_z", _col(rho_c*vz_z)),
-        ("1", np.ones_like(rho_c)),
+        ("1", _col(np.ones_like(rho_c))),
         ("rho", _col(rho_c)),
         ("rho^2", _col(rho_c**2)),
         ("vx_x", _col(vx_x)),
