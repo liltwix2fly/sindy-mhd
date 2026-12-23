@@ -1,8 +1,86 @@
-\begin{thebibliography}{0}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Brunton et~al.(2016)Brunton, Proctor, and Kutz]{brunton2016discovering}
+Steven~L. Brunton, Joshua~L. Proctor, and J.~Nathan Kutz.
+\newblock Discovering governing equations from data by sparse identification of nonlinear dynamical systems.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 113\penalty0 (15):\penalty0 3932--3937, 2016.
+\newblock \doi{10.1073/pnas.1517384113}.
+
+\bibitem[Burkhart et~al.(2020)Burkhart, Appel, Bialy, Cho, Christensen, Collins, Federrath, Fielding, Finkbeiner, Hill, Ib{\'a}{\~n}ez-Mej{\'i}a, Krumholz, Lazarian, Li, Mocz, Mac~Low, Naiman, Portillo, Shane, Slepian, and Yuan]{burkhart2020cats}
+B.~Burkhart, S.~M. Appel, S.~Bialy, J.~Cho, A.~J. Christensen, D.~Collins, C.~Federrath, D.~B. Fielding, D.~Finkbeiner, A.~S. Hill, J.~C. Ib{\'a}{\~n}ez-Mej{\'i}a, M.~R. Krumholz, A.~Lazarian, M.~Li, P.~Mocz, M.-M. Mac~Low, J.~Naiman, S.~K.~N. Portillo, B.~Shane, Z.~Slepian, and Y.~Yuan.
+\newblock The catalogue for astrophysical turbulence simulations ({{CATS}}).
+\newblock \emph{The Astrophysical Journal}, 905:\penalty0 14, 2020.
+\newblock \doi{10.3847/1538-4357/abc484}.
+
+\bibitem[Burkhart et~al.(2009)Burkhart, Falceta-Gon{\c{c}}alves, Kowal, and Lazarian]{burkhart2009density}
+Blakesley Burkhart, D.~Falceta-Gon{\c{c}}alves, G.~Kowal, and A.~Lazarian.
+\newblock Density studies of {{MHD}} interstellar turbulence: Statistical moments, correlations and bispectrum.
+\newblock \emph{The Astrophysical Journal}, 693:\penalty0 250--266, 2009.
+\newblock \doi{10.1088/0004-637X/693/1/250}.
+
+\bibitem[Cho and Lazarian(2003)]{cho2003compressible}
+Jungyeon Cho and A.~Lazarian.
+\newblock Compressible magnetohydrodynamic turbulence: mode coupling, scaling relations, anisotropy, viscosity-damped regime and astrophysical implications.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 345\penalty0 (1):\penalty0 325--339, 2003.
+\newblock \doi{10.1046/j.1365-8711.2003.06941.x}.
+
+\bibitem[Fasel et~al.(2022)Fasel, Kutz, Brunton, and Brunton]{fasel2022ensemble}
+U.~Fasel, J.~N. Kutz, B.~W. Brunton, and S.~L. Brunton.
+\newblock Ensemble-{{SINDy}}: Robust sparse model discovery in the low-data, high-noise limit, with active learning and control.
+\newblock \emph{Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences}, 478\penalty0 (2260):\penalty0 20210904, 2022.
+\newblock \doi{10.1098/rspa.2021.0904}.
+
+\bibitem[Harris et~al.(2020)Harris, Millman, van~der Walt, Gommers, Virtanen, Cournapeau, Wieser, Taylor, Berg, Smith, Kern, Picus, Hoyer, van Kerkwijk, Brett, Haldane, del R{\'i}o, Wiebe, Peterson, G{\'e}rard-Marchant, Sheppard, Reddy, Weckesser, Abbasi, Gohlke, and Oliphant]{harris2020array}
+Charles~R. Harris, K.~Jarrod Millman, St{\'e}fan~J. van~der Walt, Ralf Gommers, Pauli Virtanen, David Cournapeau, Eric Wieser, Julian Taylor, Sebastian Berg, Nathaniel~J. Smith, Robert Kern, Matti Picus, Stephan Hoyer, Marten~H. van Kerkwijk, Matthew Brett, Allan Haldane, Jaime~Fern{\'a}ndez del R{\'i}o, Mark Wiebe, Pearu Peterson, Pierre G{\'e}rard-Marchant, Kevin Sheppard, Tyler Reddy, Warren Weckesser, Hameer Abbasi, Christoph Gohlke, and Travis~E. Oliphant.
+\newblock Array programming with {{NumPy}}.
+\newblock \emph{Nature}, 585\penalty0 (7825):\penalty0 357--362, 2020.
+\newblock \doi{10.1038/s41586-020-2649-2}.
+
+\bibitem[Kaptanoglu et~al.(2021)Kaptanoglu, Morgan, Hansen, and Brunton]{kaptanoglu2021physics}
+Alan~A. Kaptanoglu, Kyle~D. Morgan, Chris~J. Hansen, and Steven~L. Brunton.
+\newblock Physics-constrained, low-dimensional models for magnetohydrodynamics: First-principles and data-driven approaches.
+\newblock \emph{Physical Review E}, 104:\penalty0 015206, 2021.
+\newblock \doi{10.1103/PhysRevE.104.015206}.
+
+\bibitem[Mangan et~al.(2017)Mangan, Kutz, Brunton, and Proctor]{mangan2017model}
+N.~M. Mangan, J.~N. Kutz, S.~L. Brunton, and J.~L. Proctor.
+\newblock Model selection for dynamical systems via sparse regression and information criteria.
+\newblock \emph{Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences}, 473\penalty0 (2204):\penalty0 20170009, 2017.
+\newblock \doi{10.1098/rspa.2017.0009}.
+
+\bibitem[Messenger and Bortz(2021)]{messenger2021weak}
+Daniel~A. Messenger and David~M. Bortz.
+\newblock Weak {{SINDy}} for partial differential equations.
+\newblock \emph{Journal of Computational Physics}, 443:\penalty0 110525, 2021.
+\newblock \doi{10.1016/j.jcp.2021.110525}.
+
+\bibitem[Ohana et~al.(2024)Ohana, McCabe, Meyer, Morel, Agocs, Beneitez, Berger, Burkhart, Dalziel, Fielding, Fortunato, Goldberg, Hirashima, Jiang, Kerswell, Maddu, Miller, Mukhopadhyay, Nixon, Shen, Watteaux, R{\'e}galdo-Saint~Blancard, Rozet, Parker, Cranmer, and Ho]{ohana2024well}
+Ruben Ohana, Michael McCabe, Lucas Meyer, Rudy Morel, Fruzsina~J. Agocs, Miguel Beneitez, Marsha Berger, Blakesley Burkhart, Stuart~B. Dalziel, Drummond~B. Fielding, Daniel Fortunato, Jared~A. Goldberg, Keiya Hirashima, Yan-Fei Jiang, Rich~R. Kerswell, Suryanarayana Maddu, Jonah Miller, Payel Mukhopadhyay, Stefan~S. Nixon, Jeff Shen, Romain Watteaux, Bruno R{\'e}galdo-Saint~Blancard, Fran{\c{c}}ois Rozet, Liam~H. Parker, Miles Cranmer, and Shirley Ho.
+\newblock The well: a large-scale collection of diverse physics simulations for machine learning.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track}, volume~37, pages 44989--45037. Curran Associates, Inc., 2024.
+\newblock \doi{10.52202/079017-1430}.
+
+\bibitem[Reinbold et~al.(2020)Reinbold, Gurevich, and Grigoriev]{reinbold2020noisy}
+Patrick A.~K. Reinbold, Daniel~R. Gurevich, and Roman~O. Grigoriev.
+\newblock Using noisy or incomplete data to discover models of spatiotemporal dynamics.
+\newblock \emph{Physical Review E}, 101:\penalty0 010203, 2020.
+\newblock \doi{10.1103/PhysRevE.101.010203}.
+
+\bibitem[Rudy et~al.(2017)Rudy, Brunton, Proctor, and Kutz]{rudy2017datadriven}
+Samuel~H. Rudy, Steven~L. Brunton, Joshua~L. Proctor, and J.~Nathan Kutz.
+\newblock Data-driven discovery of partial differential equations.
+\newblock \emph{Science Advances}, 3\penalty0 (4):\penalty0 e1602614, 2017.
+\newblock \doi{10.1126/sciadv.1602614}.
+
+\bibitem[Zhang and Schaeffer(2019)]{zhang2019convergence}
+Linan Zhang and Hayden Schaeffer.
+\newblock On the convergence of the {{SINDy}} algorithm.
+\newblock \emph{Multiscale Modeling \& Simulation}, 17\penalty0 (3):\penalty0 948--972, 2019.
+\newblock \doi{10.1137/18M1189828}.
 
 \end{thebibliography}

@@ -18,11 +18,11 @@
 
 \section{Introduction}\label{sec:intro}
 In contrast to complex black-box deep-learning models, sparse regression identifies
-interpretable PDEs governing dynamical systems using modest computing power once spatiotemporal data are available. Using the simulated magnetohydrodynamic dataset
-(\texttt{MHD\_64}), we implement SINDy from first principles in NumPy and \texttt{h5py}, combining discrete differentiation and physical-weight thresholding, to recover the 3D compressille mass continuity equation.
-
+interpretable PDEs governing dynamical systems using modest computing power once spatiotemporal data is available. Using the simulated magnetohydrodynamic dataset
+(\texttt{MHD\_64}), we implement SINDy from first principles in NumPy and \texttt{h5py} to recover the 3D compressille mass continuity equation.\\\\
+Although the \texttt{MHD\_64} dataset simulates all properties of magnetohydrodynamic turbulence, we'll be only examining the density and velocity field of each particle per frame, omitting the magnetic field. Doing so reduces unecessary complexity and let's us focus particularly on building the mass continuity equation. Now, before continuing with the study itself, let's first establish the physical and mathematical principles driving it.
 \subsection{Mass Continuity}\label{sub:continuity}
-Before moving along with the paper let's establish and prove the continuity equation.
+The entire study focuses on building the mass continuity equation, so, before moving on, it's important we understand it. Just like conservation of energy and momentum, so long as there are no sinks or sources in a fluid system, mass of a fluid is conserved. Traditionally, we model conservation of mass through the volumetric flow rate balance $Q_{\text{in}} = Q_{\text{out}} \implies A_1\bm{v_1} = A_2\bm{v_2}$. However, with more complex systems of fluids, density and velocity vary across all particles. Therefore, it's important we expand to the realm of calculus and treat our system as a partial differential equation.
 \begin{definition}\label{def:continuity}
   Let $\rho(\bm{x}, t)$ denote the scalar density of a conserved quantity and $\bm{v}(\bm{x}, t)$ denote its velocity field. From these, we can denote its flux is a resultant field $\bm{j} = \rho\bm{v}$. The continuity equation asserts that, locally, mass is conserved at every point in a fluid. That is, the rate of change of the density at some fixed location is equivalent in magnitude to how much mass is flowing in our out at that location over time.
   \begin{equation*}\label{eq:continuity}
@@ -51,14 +51,24 @@ Moving the right-hand side to the left and combining the integrals, we obtain
   \iiint_{V}\left(\pdt{\rho} + \nabla\cdot(\rho\bm{v})\right)\,dV = 0
 \end{equation}
 
-For the integral to evaluate to zero for every continuous sub-volumes, the integrand must equal zero. Thus we obtain the final 3D mass continuity equation
+For the integral to evaluate to zero for every continuous sub-volumes, the integrand must equal zero. Thus we obtain the 3D mass continuity equation
 
 \begin{equation}\label{eq:final}
   \boxed{\pdt{\rho} + \nabla\cdot(\rho\bm{v}) = 0}
 \end{equation}
 
 \end{proof}
+To understand why we're able to model this however, let's rearrange our continuity equation and apply the divergence.
+\begin{equation*}\label{expansion_div_1}
+  \pdt{\rho} = -\left[\frac{\partial(\rho v_x)}{\partial x} + \frac{\partial(\rho v_y)}{\partial y} + \frac{\partial(\rho v_z)}{\partial z} \right]
+\end{equation*}
+If we apply the product rule and group the partial derivatives by quantity, we obtain
+\begin{equation*}\label{expansion_div_2}
+  \pdt{\rho} = \underbrace{-\left(v_x\frac{\partial\rho}{\partial x} + v_y\frac{\partial\rho}{\partial y} + v_z\frac{\partial\rho}{\partial z}\right)}_{\text{advection: } -\bm{v}\cdot\nabla\rho}-\underbrace{\rho\left(\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}\right)}_{\text{compression: }-\rho(\nabla\cdot\bm{v})}
+\end{equation*}
+In our study, these, among other terms, are what SINDy will apply weights to in order to create an accurate PDE for simulated scenarios in the \texttt{MHD\_64} dataset.
 \subsection{Discrete Differentiation}\label{sub:discrete_differentiaton}
+
 \begin{definition}\label{def:discrete_differentiation} Let $X = \{x_0, x_1, ..., x_n\}$ be a uniformly spaced discrete grid with step sizes $\Delta x = x_{i+1} - x_i > 0$. For any index $1 \leq i \leq n-1$, the first and second order derivatives can be approximated by\\
   \begin{equation*}\label{def:derivative_defs}
   f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2\Delta x}
@@ -67,9 +77,8 @@ For the integral to evaluate to zero for every continuous sub-volumes, the integ
 \end{equation*}i
 \end{definition}
 \begin{proof}
-  Consider the Taylor Series expansion when going both forwards and backwards between points in our discrete grid. Note in both cases $a = x_i$.\\
-
-  Going forwards we have $x = x_i + \Delta x$ and thus $x-a = \Delta x$, so our expansion is the following
+  Consider the Taylor Series expansion when going both forwards and backwards between points in our discrete grid. Note in both cases $a = x_i$.\\\\
+Going forwards we have $x = x_i + \Delta x$ and thus $x-a = \Delta x$, so our expansion is the following
   \begin{equation}\label{taylor_forwards}
     f(x_i + \Delta x) = f(x_i) + \Delta x f'(x_i) + \frac{\Delta x^2}{2!}f''(x_i) + \frac{\Delta x^3}{3!} f'''(x_i) + ... + \frac{\Delta x^n}{n!}f^{(n)}(x_i)  \end{equation}\\
   Going backwards we have $x = x_i - \Delta x$ and thus $x-a = -\Delta x$. Negating our discrete step $\Delta x$ renders a similar expansion but with odd powers having opposite polarity. Therefore, we get the following expansion
@@ -89,10 +98,30 @@ Now if we divide both sides by $2\Delta x$, subtract the extra terms expansion t
 If we remove the terms following the first, we obtain the definition of the approximtaed discrete first derivative. Therefore, we can claim that 
 \begin{equation}\label{deriv_1_pf}
   \boxed{
-    f'(x_i) \approx \frac{f_{x+1} - f_{x-1}}{2\Delta x}
+    f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2\Delta x}
+  }
+\end{equation}
+Similarly, we can arrive at an approximation for the second derivative using the series expansion.\\\\
+Adding $f(x_i - \Delta x)$ with $f(x_i + \Delta x)$ we get
+\begin{equation}\label{added}
+  \begin{aligned}
+    &f(x_i - \Delta x) + f(x_i + \Delta x) = 2f(x_i) + 2\frac{\Delta x^2}{2!}f''(x_i) + ... + 2\frac{\Delta x^n}{n!}f^{(n)}(x_i),\\
+    &\text{where } n = 2k\text{ for }k\in \mathbb{Z}_{\ge 0}.
+\end{aligned}
+\end{equation}
+If we subtract $2f(x_i)$ from both sides, divide both sides by $\Delta x^2$, and replace $x_i + \Delta x$ with $x_{i+1}$ and $x_i - \Delta x$ with $x_{i-1}$, we obtain the following form
+\begin{equation}\label{added_with_error}
+  f''(x_i) = \frac{f(x_{i+1}) - 2f(x_i) + f(x_{i-1})}{\Delta x^2} - \underbrace{2\left(\frac{\Delta x^2}{4!}f^{(4)}(x_i) + ... + \frac{\Delta x^{n-2}}{n!}f^{(n)}(x_i)\right)}_{\text{extraneous error terms}}
+\end{equation}
+Removing the error terms, we obtain the definition of the approximated discrete second derivative as well. That is,\\
+\begin{equation}\label{final_second_derivative}
+  \boxed{
+    f''(x_i) \approx \frac{f(x_{i+1}) - 2f(x_i) + f(x_{i-1})}{\Delta x^2}
   }
 \end{equation}
 \end{proof}
+In the \texttt{MHD\_64} dataset, we are passed only the physical properties themselves. From just the values of density and velocity field, it's difficult to determine completley accurate rates of change. Therefore, although at the expense of 100\% accurate results, we implement the use of approximated derivatives using the Taylor Series expansion of our discrete functions of $\rho$ and $\bm{v}$.
+
 \section{Methods}\label{sec:methods}
 
 
@@ -104,7 +133,7 @@ If we remove the terms following the first, we obtain the definition of the appr
 
 \section{Conclusion}\label{sec:conclusion}
 
-
+\nocite{*}
 \bibliographystyle{plainnat}
 \bibliography{refs}
 
