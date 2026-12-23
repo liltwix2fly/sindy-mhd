@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex SINDy_MHD"] 1797976314.03311 "SINDy_MHD.aux" "SINDy_MHD.bbl" "SINDy_MHD" 1797976424.20325 0
+["bibtex SINDy_MHD"] 1797984218.67043 "SINDy_MHD.aux" "SINDy_MHD.bbl" "SINDy_MHD" 1797984219.93537 0
   "./refs.bib" 1797961935.19937 0 d41d8cd98f00b204e9800998ecf8427e ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "SINDy_MHD.aux" 1797976423.9182 3405 65af7ce7107e5d72373cab2e18b946d5 "lualatex"
+  "SINDy_MHD.aux" 1797984219.64707 3813 473393c8a7f20f8e78a6bdb2bafed0da "lualatex"
   (generated)
   "SINDy_MHD.bbl"
   "SINDy_MHD.blg"
   (rewritten before read)
-["lualatex"] 1797976422.98692 "SINDy_MHD.tex" "SINDy_MHD.pdf" "SINDy_MHD" 1797976424.20334 0
+["lualatex"] 1797984218.74119 "SINDy_MHD.tex" "SINDy_MHD.pdf" "SINDy_MHD" 1797984219.93547 0
   "/Users/smaran-timsina/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmmono10-regular.luc" 1790726705.05076 81837 ec2ed421f8e276f2142e5cde68880e00 ""
   "/Users/smaran-timsina/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-bold.luc" 1789936592.37588 128410 1ba271527a2b67439d43c045d339a34f ""
   "/Users/smaran-timsina/Library/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/lmroman10-italic.luc" 1790726705.08981 136312 79fe4099c316ed34e5617711718b5083 ""
@@ -26,6 +26,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-bold.otf" 1255129361 110496 b9c8767d4cc3bf3f4b21f676bf89aa78 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman12-regular.otf" 1255129361 110400 d844cffffa1af59f9d2bb1bfdb6f1a2c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman17-regular.otf" 1255129361 110248 1d75fdc9dbe45e70de83ff6cc79a81c9 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/opentype/public/lm/lmroman8-regular.otf" 1255129361 111948 cee9e390fd6d23cfb4d6871ba2a9ee5b ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1246382020 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy8.tfm" 1246382020 1120 200be8b775682cdf80acad4be5ef57e4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -63,6 +64,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty" 1576625341 40635 c40361e206be584d448876bba8a64a3b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty" 1576016050 33961 6b5c75130e435b2bfdb9f480a09a39f9 ""
@@ -202,10 +204,10 @@
   "/usr/local/texlive/2026/texmf-dist/tex/luatex/luaotfload/luaotfload.lua" 1740687098 13566 16df94dd2de231b2bca0aaa0190941fe ""
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1789926540 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/luahbtex/lualatex.fmt" 1774209566 5656314 899e889479224af2498ffb6faace451f ""
-  "SINDy_MHD.aux" 1797976423.9182 3405 65af7ce7107e5d72373cab2e18b946d5 "lualatex"
-  "SINDy_MHD.bbl" 1797976314.09854 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex SINDy_MHD"
-  "SINDy_MHD.out" 1797976423.91858 760 be1fbe3084a533ee52484e01369fd970 "lualatex"
-  "SINDy_MHD.tex" 1797976422.43588 4857 228b82e220221e1d6c4850eadaf8244e ""
+  "SINDy_MHD.aux" 1797984219.64707 3813 473393c8a7f20f8e78a6bdb2bafed0da "lualatex"
+  "SINDy_MHD.bbl" 1797984218.73904 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex SINDy_MHD"
+  "SINDy_MHD.out" 1797984219.65094 760 be1fbe3084a533ee52484e01369fd970 "lualatex"
+  "SINDy_MHD.tex" 1797984216.16767 5936 001fb6379ec792f8dad2042b37c2ee35 ""
   (generated)
   "SINDy_MHD.aux"
   "SINDy_MHD.log"

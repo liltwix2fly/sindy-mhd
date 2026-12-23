@@ -59,12 +59,12 @@ For the integral to evaluate to zero for every continuous sub-volumes, the integ
 
 \end{proof}
 \subsection{Discrete Differentiation}\label{sub:discrete_differentiaton}
-\begin{definition}\label{def:discrete_differentiation} Let $X = \{x_0, x_1, ..., x_n\}$ be a uniformly spaced discrete grid with step sizes $\Delta x = x_{i+1} - x_i > 0$. For any index $1 \leq i \leq n-1$, the first and second order derivatives can be defined as\\
+\begin{definition}\label{def:discrete_differentiation} Let $X = \{x_0, x_1, ..., x_n\}$ be a uniformly spaced discrete grid with step sizes $\Delta x = x_{i+1} - x_i > 0$. For any index $1 \leq i \leq n-1$, the first and second order derivatives can be approximated by\\
   \begin{equation*}\label{def:derivative_defs}
-  f'(x_i) = \frac{f(x_{i+1}) - f(x_{i-1})}{2\Delta x}
+  f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2\Delta x}
   \quad \text{and} \quad
-  f''(x_i) = \frac{f(x_{i+1}) - 2f(x_i) + f(x_{i-1})}{\Delta x^2}.
-\end{equation*}
+  f''(x_i) \approx \frac{f(x_{i+1}) - 2f(x_i) + f(x_{i-1})}{\Delta x^2}.
+\end{equation*}i
 \end{definition}
 \begin{proof}
   Consider the Taylor Series expansion when going both forwards and backwards between points in our discrete grid. Note in both cases $a = x_i$.\\
@@ -74,7 +74,24 @@ For the integral to evaluate to zero for every continuous sub-volumes, the integ
     f(x_i + \Delta x) = f(x_i) + \Delta x f'(x_i) + \frac{\Delta x^2}{2!}f''(x_i) + \frac{\Delta x^3}{3!} f'''(x_i) + ... + \frac{\Delta x^n}{n!}f^{(n)}(x_i)  \end{equation}\\
   Going backwards we have $x = x_i - \Delta x$ and thus $x-a = -\Delta x$. Negating our discrete step $\Delta x$ renders a similar expansion but with odd powers having opposite polarity. Therefore, we get the following expansion
   \begin{equation}\label{taylor_backwards}
-    f(x_i - \Delta x) = f(x_i) - \Delta x f'(x_i) + \frac{\Delta x^2}{2!}f''(x_i) - \frac{\Delta x^3}{3!} f'''(x_i) + ... + (-1)^{n} \frac{\Delta x^n}{n!}f^{(n)}(x_i)  \end{equation}
+    f(x_i - \Delta x) = f(x_i) - \Delta x f'(x_i) + \frac{\Delta x^2}{2!}f''(x_i) - \frac{\Delta x^3}{3!} f'''(x_i) + ... + (-1)^{n} \frac{\Delta x^n}{n!}f^{(n)}(x_i)  \end{equation}\\
+    Subtracting $f(x_i - \Delta x)$ from $f(x_i + \Delta x)$ we get that
+\begin{equation}\label{deriv_1}
+\begin{aligned}
+  &f(x_i + \Delta x) - f(x_i - \Delta x) = 2\Delta x f'(x_i) + 2\frac{\Delta x^3}{3!}f'''(x_i) + \cdots + 2\frac{\Delta x^n}{n!}f^{(n)}(x_i), \\
+  &\text{where } n = 2k + 1 \text{ for } k \in \mathbb{Z}_{\ge 0}.
+\end{aligned}
+\end{equation}\\
+Now if we divide both sides by $2\Delta x$, subtract the extra terms expansion terms, and replace $x_i + \Delta x$ with $x_{i+1}$ and $x_i - \Delta x$ with $x_{i-1}$ we obtain the following form
+\begin{equation}\label{deriv_1_pf_error}
+  f'(x_i) = \frac{f(x_{i+1}) - f(x_{i-1})}{2\Delta x} - \underbrace{\frac{\Delta x^2}{3!}f'''(x_i) + ... + \frac{\Delta x^{n-1}}{n!}f^{(n)}(x_i)}_{\text{extraneous error terms}}
+\end{equation}
+If we remove the terms following the first, we obtain the definition of the approximtaed discrete first derivative. Therefore, we can claim that 
+\begin{equation}\label{deriv_1_pf}
+  \boxed{
+    f'(x_i) \approx \frac{f_{x+1} - f_{x-1}}{2\Delta x}
+  }
+\end{equation}
 \end{proof}
 \section{Methods}\label{sec:methods}
 
